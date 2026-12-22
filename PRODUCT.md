@@ -1,6 +1,6 @@
 # Product
 
-> This file documents **who the site is for and what it needs to accomplish** — not how it should look. The current visual direction ("Control Room") is documented in [CLAUDE.md](CLAUDE.md).
+> This file documents **who the site is for and what it needs to accomplish** — not how it should look. The current visual direction ("The walk", a film of rooms you play by scrolling) is documented in [CLAUDE.md](CLAUDE.md).
 
 ## Users
 

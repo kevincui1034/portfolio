@@ -2,18 +2,19 @@
 
 Source-of-truth content for the portfolio, with no design or layout prescribed.
 Every project is real; descriptions are written from the actual repos. Wording
-can be rewritten freely — this is the information, not the copy contract.
+can be rewritten freely — this is the information, not the copy contract. The
+copy that is live sits in the component files (last synced December 15, 2026).
 
 ---
 
 ## Identity
 
 - **Name:** Kevin Cui
-- **Title:** Full-stack Software Engineer (AI / Data)
+- **Title:** Full-stack AI engineer
 - **Location:** San Jose, California
-- **Status:** Open to full-time conversations and opportunities
+- **Status:** Building Janusly, and open to the right opportunity
 - **Education line:** B.S. Data Science · SJSU · 2025
-- **Headline (current):** "Building thoughtful products with intelligence quietly inside."
+- **Opening line (current):** "Full-stack AI engineer in San Jose, California. Scroll and follow me in."
 
 ## Links & contact
 
@@ -28,12 +29,11 @@ can be rewritten freely — this is the information, not the copy contract.
 
 ## About
 
-Dec 2025 Data Science grad from San Jose State University, building full-stack
-AI products where customers have a need and he has an answer. Currently working
-on Janusly (an AI marketing tool that started as a GTM Hackathon finalist and
-now sells direct to consumers), a browser-based 3D classroom with persona
-tutors, and a plain-language medical assistant. On the side, builds developer
-tools for AI-written code and ships agent prototypes at hackathons.
+Software engineer with a data science background, based in San Jose. Likes
+owning a product all the way through, from the schema to the person using it.
+What shipping AI has taught him is that the model is rarely the hard part and the
+reliability around it is, so a lot of the work is evaluation, caching, queues,
+refunds, and the checks that run before anything goes live.
 
 ---
 
@@ -46,19 +46,42 @@ tools for AI-written code and ships agent prototypes at hackathons.
 
 ## Experience
 
+**IT Specialist** — FM Industries, Fremont, CA · Aug 2026 – Dec 2026
+
+- Built the company's private AI platform as its only engineer and product owner, and took it company-wide in a month.
+- Staff used it to ask questions, search past fixes, and describe the dashboards they wanted. Company data stayed on company hardware.
+- The whole platform ran on one server, with 1.84× faster responses from speculative decoding.
+- About 2,500 automated tests gated every dashboard change.
+- Keep anything more specific than this off the site.
+
+**Founding Engineer** — Janusly, San Jose, CA · Apr 2026 – Present (details under Projects)
+
+- Cut external API spend by about 90% and feed loads to under 100 ms with a caching layer.
+- Cut model input cost by about 75% with context caching.
+
 **Full-stack SWE Intern** — VTN Manufacturing, Inc., San Jose, CA · May – Aug 2025
 
 - Designed and built a CNC performance analytics dashboard from zero with React, Node, Express, and PostgreSQL, tracking runtime, downtime, defects, and performance from JSON logs.
 - Engineered a 5+ year historical ingestion pipeline, normalizing machine-generated logs into structured analytics records.
-- Improved reporting accuracy enough to flag ~10% revenue leaks the finance team hadn't seen.
+- Reduced data inconsistency through the ingestion pipeline, improving reporting accuracy and cutting revenue leaks by 10%.
 - Replaced manual spreadsheets with real-time dashboards, saving ~6 hours/week in reporting.
 
 ---
 
 ## Projects
 
-Twelve projects, listed newest to oldest. Each has: what it is, tech, live link,
-and timeframe. Team/solo and any hackathon are stated where they apply.
+Listed newest to oldest. Each has: what it is, tech, live link, and timeframe.
+Team/solo and any hackathon are stated where they apply.
+
+### Nostavio — Since November 2026
+A Windows app that applies for jobs from your own PC and shows its work. It reads
+openings from Greenhouse, Lever, and Ashby, tailors a one-page résumé from the
+applicant's own material, and fills in the form. It never submits without
+approval, and résumés, answers, and passwords stay on the PC. The website has the
+installer, a demo, and a read-only view of progress. Free and open source, in
+early beta.
+- **Tech:** Rust, Tauri, SQLite, React, Next.js, Supabase
+- **Link:** https://nostavio.com
 
 ### Janusly — Since April 2026
 Founding-engineer product; his flagship. An AI marketing platform he's building
@@ -152,15 +175,15 @@ differentials and a four-level care recommendation from home care to emergency.
 Voice in and out via ElevenLabs, with defensive parsing so a malformed model
 response degrades gracefully.
 - **Tech:** Next.js, Tailwind, ElevenLabs, MiniMax
-- **Link:** https://mini-med.vercel.app
+- **Link:** https://github.com/kevincui1034/MiniMed (the demo at mini-med.vercel.app was failing on December 15, 2026 because its model is no longer offered)
 
 ### Next Boba — March–April 2026
-Search a phrase like "matcha" and rank Bay Area boba shops by how people actually
-feel about it. Built on a RoBERTa sentiment classifier fine-tuned on the ~5 GB
+Search a phrase like "matcha" and rank boba shops by how people actually feel
+about it. Built on a RoBERTa sentiment classifier fine-tuned on the ~5 GB
 Yelp dataset, then run across millions of reviews with a memory-safe streaming
 ETL, served from Supabase. Solo.
 - **Tech:** PyTorch, RoBERTa, FastAPI, Supabase, Vercel
-- **Link:** https://nextboba.vercel.app
+- **Link:** https://github.com/kevincui1034/boba_sentiment_analysis (search at nextboba.vercel.app was failing on December 15, 2026 because its backend is unreachable)
 
 ### Pokémon Predictor — Jan–May 2025
 A Pokémon competitive-metagame study built with a four-person course team. Python
@@ -168,7 +191,7 @@ pipelines scrape Smogon usage stats across three annual ladder snapshots, feedin
 a Random Forest that recommends the best move — or a switch — for a matchup, plus
 clustering and a gen-9 usage classifier. Deployed on Google App Engine.
 - **Tech:** Python, scikit-learn, Dash, Flask, GCP
-- **Link:** https://pokemon-recommendation.vercel.app/
+- **Link:** https://cs163-group11.vercel.app/
 
 ---
 
@@ -185,4 +208,7 @@ clustering and a gen-9 usage classifier. Deployed on Google App Engine.
 
 - `/headshot.png` — portrait
 - `/kevincui_resume.pdf` — resume download
-- Per-project screenshots exist in the repo's `public/` folder (one per project) if the redesign wants imagery.
+- `/work/*.webp` — one screenshot per project, 1280×800
+- `/og.jpg`: social card, the name on the first room's wall
+- `/film/wide/still-*.webp`, `/film/tall/still-*.webp`: one still per room, the first frame of its hold
+- `/film/manifest.json`, `/film/*/*.walk`: the film, packed for the player (written by `scripts/film/film.mjs`)
