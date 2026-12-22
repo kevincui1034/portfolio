@@ -1,31 +1,26 @@
-import { Anton, Archivo, JetBrains_Mono } from "next/font/google";
-import "./globals.css";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
+import "./globals.css";
 
-const anton = Anton({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-display",
+// Inter, roman only, cut down to Latin. It keeps the whole weight axis and the optical size axis.
+const inter = localFont({
+  src: [{ path: "./fonts/inter.woff2", weight: "100 900", style: "normal" }],
+  variable: "--font-inter",
   display: "swap",
+  adjustFontFallback: "Arial",
 });
 
-const archivo = Archivo({
-  subsets: ["latin"],
-  variable: "--font-body",
-  display: "swap",
-});
+/*
+  Runs before first paint. `live` turns the stills into the film, so nothing jumps when the page wakes up.
+  Reduced motion, data saver and browsers without WebCodecs or WebGL2 keep the stills. If the page never wakes
+  up, the stills come back after 12 seconds; lib/film/stage.js does the same when the player gives up.
+*/
+const wake = `(function(d){var c=navigator.connection;if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!(c&&c.saveData)&&"VideoDecoder"in window&&window.WebGL2RenderingContext){d.classList.add("live");setTimeout(function(){window.__film||d.classList.remove("live")},12000)}})(document.documentElement)`;
 
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-});
-
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://kevincui.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://kevincui.me";
 
 const description =
-  "Full-stack AI engineer in San Jose, California. I design and ship AI products end to end: autonomous agents, agentic workflows, RAG pipelines, and the LLM infrastructure underneath.";
+  "Full-stack AI engineer in San Jose, California. A short film you play by scrolling, from my first steps to the AI products I build now, then the work itself.";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -61,10 +56,10 @@ export const metadata = {
     description,
     images: [
       {
-        url: "/headshot.png",
-        width: 1024,
-        height: 1280,
-        alt: "Kevin Cui — Full-Stack AI Engineer, San Jose CA",
+        url: "/og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Kevin Cui, written large on the sunlit wall of a living room",
       },
     ],
   },
@@ -73,7 +68,7 @@ export const metadata = {
     title: "Kevin Cui · Full-Stack AI Engineer",
     description,
     creator: "@kevincui_dev",
-    images: ["/headshot.png"],
+    images: ["/og.jpg"],
   },
   robots: {
     index: true,
@@ -86,7 +81,6 @@ export const metadata = {
       "max-video-preview": -1,
     },
   },
-  icons: { icon: "/favicon.ico" },
 };
 
 const personJsonLd = {
@@ -95,8 +89,9 @@ const personJsonLd = {
   name: "Kevin Cui",
   url: siteUrl,
   jobTitle: "Full-Stack AI Engineer",
-  description:
-    "Full-stack AI engineer building autonomous agents, agentic workflows, RAG pipelines, and the LLM infrastructure that runs them.",
+  description,
+  worksFor: { "@type": "Organization", name: "Janusly", url: "https://janusly.com" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "San Jose State University" },
   image: `${siteUrl}/headshot.png`,
   address: {
     "@type": "PostalAddress",
@@ -114,24 +109,19 @@ const personJsonLd = {
   email: "mailto:kevincui1034@gmail.com",
 };
 
-// Runs before first paint: tags the doc as JS-capable (gates reveal-hiding
-// styles) and decides whether the boot intro shows this session. Must stay
-// inline so there is no flash of unstyled/hidden state.
-const bootScript = `(function(){try{var d=document.documentElement;d.classList.add("js");var rm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(!rm&&!sessionStorage.getItem("kc-boot")){d.classList.add("intro-pending");}}catch(e){}})();`;
+export const viewport = {
+  themeColor: "#0a0a0a",
+  colorScheme: "dark",
+};
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${anton.variable} ${archivo.variable} ${jetbrains.variable}`}
-    >
-      <body suppressHydrationWarning>
-        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-        />
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: wake }} />
+      </head>
+      <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
         {children}
         <Analytics />
       </body>
