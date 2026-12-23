@@ -1,6 +1,6 @@
 # Product
 
-> This file documents **who the site is for and what it needs to accomplish** — not how it should look. The current visual direction ("The walk", a film of rooms you play by scrolling) is documented in [CLAUDE.md](CLAUDE.md).
+> This file documents **who the site is for and what it needs to accomplish** — not how it should look. The current visual direction ("The quest", a film you play by scrolling, in which he gains a piece of gear at each chapter of his work) is documented in [CLAUDE.md](CLAUDE.md).
 
 ## Users
 

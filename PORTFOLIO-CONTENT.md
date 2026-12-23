@@ -209,6 +209,6 @@ clustering and a gen-9 usage classifier. Deployed on Google App Engine.
 - `/headshot.png` — portrait
 - `/kevincui_resume.pdf` — resume download
 - `/work/*.webp` — one screenshot per project, 1280×800
-- `/og.jpg`: social card, the name on the first room's wall
-- `/film/wide/still-*.webp`, `/film/tall/still-*.webp`: one still per room, the first frame of its hold
+- `/og.jpg`: social card, the name over the film's first frame
+- `/film/wide/still-*.webp`, `/film/tall/still-*.webp`: one still per level, the first frame of its hold
 - `/film/manifest.json`, `/film/*/*.walk`: the film, packed for the player (written by `scripts/film/film.mjs`)
