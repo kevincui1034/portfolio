@@ -31,7 +31,7 @@ const LEVELS = {
       ["5 GB", "of Yelp reviews behind that project, Next Boba"],
       ["3 layers", "of our Pokémon predictor were mine, the data, the models, and the app"],
     ],
-    alt: "Morning on the first terrace. He stands beside a slate board with a scatter plot on it, a spellbook now at his hip.",
+    alt: "Morning at a mountain academy. He reads a long scroll while open books hang in the air around him, a spellbook now at his hip.",
   },
   vtn: {
     rank: "Level 3",
@@ -46,7 +46,7 @@ const LEVELS = {
       ["6 hours", "of reporting saved each week"],
       ["10%", "cut in revenue leaks"],
     ],
-    alt: "Midday beside a CNC mill and a forge. He wears machined steel gauntlets.",
+    alt: "Midday at a forge. He hammers a glowing bar on an anvil, steel gauntlets on his hands.",
   },
   janusly: {
     rank: "Level 4",
@@ -61,7 +61,7 @@ const LEVELS = {
       ["75%", "lower model input cost from context caching"],
     ],
     links: [["janusly.com", "https://janusly.com"]],
-    alt: "Golden evening at a workbench with a phone on a tripod. He holds a sword whose guard is two faces.",
+    alt: "Golden evening in an enchanter’s workshop. He holds up a sword whose guard is two faces, two tall mirrors behind him.",
   },
   hackathons: {
     rank: "Level 5",
@@ -74,7 +74,7 @@ const LEVELS = {
       ["Parallax", "https://parallax-tawny-xi.vercel.app/", "4 hours, team of two. Turns one product photo into an exploded 3D diagram you can question."],
       ["Preflight", "https://preflight.butterbase.dev/", "1 day, solo. Reads a repo as a graph and says whether it will survive the deploy."],
     ],
-    alt: "Night. Long tables lit only by laptops. He wears armored boots.",
+    alt: "Night. Benches of glowing cauldrons under a tall hourglass. He stirs one, in armored boots.",
   },
   fm: {
     rank: "Level 6",
@@ -89,7 +89,7 @@ const LEVELS = {
       ["1.84×", "faster responses with speculative decoding"],
       ["2,500", "automated tests on every dashboard change"],
     ],
-    alt: "Before dawn at a stone gatehouse with one server behind glass. He wears a chest plate and pauldrons.",
+    alt: "Before dawn at a stone keep. He stands guard in a chest plate and pauldrons, one great crystal glowing behind an iron lattice.",
   },
   now: {
     rank: "Max level",
