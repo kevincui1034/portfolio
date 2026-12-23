@@ -29,7 +29,7 @@ const html = `<!doctype html><meta charset="utf-8"><style>
 @font-face { font-family: F; src: url(${font}); font-weight: 100 900; }
 * { margin: 0; box-sizing: border-box; }
 body { width: ${W}px; height: ${H}px; overflow: hidden; font-family: F; color: #f5f5f7; }
-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }   /* the lettering stands on the sky: keep all of it */
 .title { position: absolute; left: 56px; top: 52px; }
 h1 { margin-left: -0.055em; font-size: 168px; font-weight: 700; line-height: .86; letter-spacing: -.045em; }
 h1 span { display: block; }

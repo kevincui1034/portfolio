@@ -17,7 +17,7 @@ const LEVELS = {
     rank: "Level 1",
     gear: "No gear yet",
     name: "Start",
-    alt: "A mountain road at dawn. A man in a grey hoodie stands at the bottom of it, looking up at the first gate.",
+    alt: "A mountain road before dawn. A man in a plain linen tunic stands at the foot of the first steps, looking up at a stone gate.",
   },
   sjsu: {
     rank: "Level 2",
@@ -61,7 +61,7 @@ const LEVELS = {
       ["75%", "lower model input cost from context caching"],
     ],
     links: [["janusly.com", "https://janusly.com"]],
-    alt: "Golden evening in an enchanter’s workshop. He holds up a sword whose guard is two faces, two tall mirrors behind him.",
+    alt: "Golden evening in an enchanter’s workshop. He holds up a sword with a ring of light around its blade, before two tall mirrors under a keystone of two faces.",
   },
   hackathons: {
     rank: "Level 5",
@@ -107,7 +107,7 @@ const LEVELS = {
       ["LinkedIn", "https://www.linkedin.com/in/kevincui-datascientist/"],
       ["Résumé", RESUME],
     ],
-    alt: "Seen from behind, he stands at the cliff edge. Across the chasm a colossal creature rises over the mountains.",
+    alt: "Seen from behind, he stands small at the cliff edge, sword in hand. Across the chasm a dragon spreads its wings over him.",
   },
 };
 

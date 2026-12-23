@@ -2,40 +2,41 @@
  "version": 1,
  "formats": {
   "wide": {
-   "width": 960,
-   "height": 540,
+   "width": 1920,
+   "height": 1080,
+   "pixel": 4,
    "stills": [
     {
-     "url": "wide/still-first.e6ce657e.webp",
-     "bytes": 15160
+     "url": "wide/still-first.274a2e89.webp",
+     "bytes": 35346
     },
     {
-     "url": "wide/still-sjsu.1a1b89bd.webp",
-     "bytes": 25262
+     "url": "wide/still-sjsu.461643f1.webp",
+     "bytes": 45046
     },
     {
-     "url": "wide/still-vtn.181e943d.webp",
-     "bytes": 18086
+     "url": "wide/still-vtn.72fb806d.webp",
+     "bytes": 44134
     },
     {
-     "url": "wide/still-janusly.ad2f9e43.webp",
-     "bytes": 21068
+     "url": "wide/still-janusly.0ff459cd.webp",
+     "bytes": 34616
     },
     {
-     "url": "wide/still-hackathons.2755e833.webp",
-     "bytes": 16778
+     "url": "wide/still-hackathons.f97ab16d.webp",
+     "bytes": 44272
     },
     {
-     "url": "wide/still-fm.b8ad15c0.webp",
-     "bytes": 13594
+     "url": "wide/still-fm.bf782c19.webp",
+     "bytes": 50542
     },
     {
-     "url": "wide/still-now.14f59918.webp",
-     "bytes": 15150
+     "url": "wide/still-now.17723bc1.webp",
+     "bytes": 48644
     },
     {
-     "url": "wide/still-next.097186b2.webp",
-     "bytes": 13986
+     "url": "wide/still-next.7db32bd3.webp",
+     "bytes": 65186
     }
    ],
    "renditions": [
@@ -46,133 +47,133 @@
      "codecs": {
       "av1": {
        "codec": "av01.0.04M.08",
-       "bytes": 6677126,
+       "bytes": 35959849,
        "files": [
         {
-         "url": "wide/full-av1-00-hold-first.a562f758.walk",
-         "bytes": 118448
+         "url": "wide/full-av1-00-hold-first.7579397a.walk",
+         "bytes": 391033
         },
         {
-         "url": "wide/full-av1-01-walk-1.44f11345.walk",
-         "bytes": 764897
+         "url": "wide/full-av1-01-walk-1.37ab4ec2.walk",
+         "bytes": 3925186
         },
         {
-         "url": "wide/full-av1-02-hold-sjsu.f67ffc74.walk",
-         "bytes": 195242
+         "url": "wide/full-av1-02-hold-sjsu.9f99d7e9.walk",
+         "bytes": 701267
         },
         {
-         "url": "wide/full-av1-03-walk-2.dba5a7aa.walk",
-         "bytes": 864484
+         "url": "wide/full-av1-03-walk-2.065b555c.walk",
+         "bytes": 3688721
         },
         {
-         "url": "wide/full-av1-04-hold-vtn.6b0d293c.walk",
-         "bytes": 146760
+         "url": "wide/full-av1-04-hold-vtn.f05798fc.walk",
+         "bytes": 730180
         },
         {
-         "url": "wide/full-av1-05-walk-3.3eda36bb.walk",
-         "bytes": 820237
+         "url": "wide/full-av1-05-walk-3.9a2dc235.walk",
+         "bytes": 3404190
         },
         {
-         "url": "wide/full-av1-06-hold-janusly.f6b7cc9f.walk",
-         "bytes": 152669
+         "url": "wide/full-av1-06-hold-janusly.7e0ead7f.walk",
+         "bytes": 541438
         },
         {
-         "url": "wide/full-av1-07-walk-4.0d77262f.walk",
-         "bytes": 934905
+         "url": "wide/full-av1-07-walk-4.dbd9bc56.walk",
+         "bytes": 3979238
         },
         {
-         "url": "wide/full-av1-08-hold-hackathons.2f5891d1.walk",
-         "bytes": 141346
+         "url": "wide/full-av1-08-hold-hackathons.17952dfe.walk",
+         "bytes": 598734
         },
         {
-         "url": "wide/full-av1-09-walk-5.8ffff63f.walk",
-         "bytes": 731050
+         "url": "wide/full-av1-09-walk-5.64d0174b.walk",
+         "bytes": 3724437
         },
         {
-         "url": "wide/full-av1-10-hold-fm.cf2fbb8d.walk",
-         "bytes": 106886
+         "url": "wide/full-av1-10-hold-fm.87aaaf5a.walk",
+         "bytes": 644602
         },
         {
-         "url": "wide/full-av1-11-walk-6.0df1e3b5.walk",
-         "bytes": 733896
+         "url": "wide/full-av1-11-walk-6.d84a1717.walk",
+         "bytes": 4367606
         },
         {
-         "url": "wide/full-av1-12-hold-now.f1521fde.walk",
-         "bytes": 122985
+         "url": "wide/full-av1-12-hold-now.17693475.walk",
+         "bytes": 709411
         },
         {
-         "url": "wide/full-av1-13-walk-7.6eaf6810.walk",
-         "bytes": 717089
+         "url": "wide/full-av1-13-walk-7.93687b56.walk",
+         "bytes": 6919090
         },
         {
-         "url": "wide/full-av1-14-hold-next.21abc729.walk",
-         "bytes": 126232
+         "url": "wide/full-av1-14-hold-next.102a739c.walk",
+         "bytes": 1634716
         }
        ]
       },
       "hevc": {
        "codec": "hvc1.1.6.L90.90",
-       "bytes": 5704838,
+       "bytes": 36493161,
        "files": [
         {
-         "url": "wide/full-hevc-00-hold-first.6de3a3e8.walk",
-         "bytes": 97323
+         "url": "wide/full-hevc-00-hold-first.59f001f0.walk",
+         "bytes": 499596
         },
         {
-         "url": "wide/full-hevc-01-walk-1.cb295d86.walk",
-         "bytes": 703066
+         "url": "wide/full-hevc-01-walk-1.d091a73b.walk",
+         "bytes": 4005257
         },
         {
-         "url": "wide/full-hevc-02-hold-sjsu.0b8a03e2.walk",
-         "bytes": 159313
+         "url": "wide/full-hevc-02-hold-sjsu.5c79f8ed.walk",
+         "bytes": 806817
         },
         {
-         "url": "wide/full-hevc-03-walk-2.0eb62379.walk",
-         "bytes": 742717
+         "url": "wide/full-hevc-03-walk-2.049b0184.walk",
+         "bytes": 3811669
         },
         {
-         "url": "wide/full-hevc-04-hold-vtn.0d0e9fbb.walk",
-         "bytes": 114883
+         "url": "wide/full-hevc-04-hold-vtn.bb23a893.walk",
+         "bytes": 830322
         },
         {
-         "url": "wide/full-hevc-05-walk-3.54cfafa7.walk",
-         "bytes": 719598
+         "url": "wide/full-hevc-05-walk-3.4bfb0029.walk",
+         "bytes": 3432126
         },
         {
-         "url": "wide/full-hevc-06-hold-janusly.8ddf723c.walk",
-         "bytes": 128357
+         "url": "wide/full-hevc-06-hold-janusly.594b9a9c.walk",
+         "bytes": 680349
         },
         {
-         "url": "wide/full-hevc-07-walk-4.3d097cfd.walk",
-         "bytes": 773299
+         "url": "wide/full-hevc-07-walk-4.dca3a1cb.walk",
+         "bytes": 3908524
         },
         {
-         "url": "wide/full-hevc-08-hold-hackathons.4453ca41.walk",
-         "bytes": 115223
+         "url": "wide/full-hevc-08-hold-hackathons.b8cabd85.walk",
+         "bytes": 674044
         },
         {
-         "url": "wide/full-hevc-09-walk-5.91935dc8.walk",
-         "bytes": 612011
+         "url": "wide/full-hevc-09-walk-5.0256889e.walk",
+         "bytes": 3564326
         },
         {
-         "url": "wide/full-hevc-10-hold-fm.4a75bba3.walk",
-         "bytes": 89121
+         "url": "wide/full-hevc-10-hold-fm.72ade84f.walk",
+         "bytes": 731286
         },
         {
-         "url": "wide/full-hevc-11-walk-6.07089453.walk",
-         "bytes": 640377
+         "url": "wide/full-hevc-11-walk-6.7014e914.walk",
+         "bytes": 4136160
         },
         {
-         "url": "wide/full-hevc-12-hold-now.7c78b937.walk",
-         "bytes": 101493
+         "url": "wide/full-hevc-12-hold-now.d5e7ed98.walk",
+         "bytes": 790277
         },
         {
-         "url": "wide/full-hevc-13-walk-7.5e25c04e.walk",
-         "bytes": 612544
+         "url": "wide/full-hevc-13-walk-7.91e3338a.walk",
+         "bytes": 6928765
         },
         {
-         "url": "wide/full-hevc-14-hold-next.2caba7e4.walk",
-         "bytes": 95513
+         "url": "wide/full-hevc-14-hold-next.14e6d2bd.walk",
+         "bytes": 1693643
         }
        ]
       }
@@ -185,36 +186,36 @@
    "height": 864,
    "stills": [
     {
-     "url": "tall/still-first.88ea8313.webp",
-     "bytes": 3582
+     "url": "tall/still-first.aaeecc18.webp",
+     "bytes": 6788
     },
     {
-     "url": "tall/still-sjsu.4bf2b411.webp",
-     "bytes": 15290
+     "url": "tall/still-sjsu.fca80172.webp",
+     "bytes": 14338
     },
     {
-     "url": "tall/still-vtn.64e02de0.webp",
-     "bytes": 11766
+     "url": "tall/still-vtn.bdad895e.webp",
+     "bytes": 12070
     },
     {
-     "url": "tall/still-janusly.b0522461.webp",
-     "bytes": 15614
+     "url": "tall/still-janusly.260bbf91.webp",
+     "bytes": 15628
     },
     {
-     "url": "tall/still-hackathons.f334f2c7.webp",
-     "bytes": 11516
+     "url": "tall/still-hackathons.dddc904f.webp",
+     "bytes": 11442
     },
     {
-     "url": "tall/still-fm.e583d073.webp",
-     "bytes": 10300
+     "url": "tall/still-fm.192ce6d1.webp",
+     "bytes": 10298
     },
     {
-     "url": "tall/still-now.4556a4cc.webp",
-     "bytes": 9046
+     "url": "tall/still-now.d80b0b0a.webp",
+     "bytes": 9006
     },
     {
-     "url": "tall/still-next.4557dccc.webp",
-     "bytes": 9590
+     "url": "tall/still-next.35e28ffe.webp",
+     "bytes": 9388
     }
    ],
    "renditions": [
@@ -225,133 +226,133 @@
      "codecs": {
       "av1": {
        "codec": "av01.0.04M.08",
-       "bytes": 4127851,
+       "bytes": 4197404,
        "files": [
         {
-         "url": "tall/full-av1-00-hold-first.43b1b347.walk",
-         "bytes": 28687
+         "url": "tall/full-av1-00-hold-first.e8e6ab36.walk",
+         "bytes": 50637
         },
         {
-         "url": "tall/full-av1-01-walk-1.ef1056fd.walk",
-         "bytes": 337461
+         "url": "tall/full-av1-01-walk-1.eacd1bad.walk",
+         "bytes": 403083
         },
         {
-         "url": "tall/full-av1-02-hold-sjsu.5c736d85.walk",
-         "bytes": 123440
+         "url": "tall/full-av1-02-hold-sjsu.fc9dfa07.walk",
+         "bytes": 111347
         },
         {
-         "url": "tall/full-av1-03-walk-2.905070c4.walk",
-         "bytes": 568736
+         "url": "tall/full-av1-03-walk-2.303ff811.walk",
+         "bytes": 576936
         },
         {
-         "url": "tall/full-av1-04-hold-vtn.069166c8.walk",
-         "bytes": 95327
+         "url": "tall/full-av1-04-hold-vtn.138f6396.walk",
+         "bytes": 95181
         },
         {
-         "url": "tall/full-av1-05-walk-3.042bcf8f.walk",
-         "bytes": 499936
+         "url": "tall/full-av1-05-walk-3.6c609402.walk",
+         "bytes": 497799
         },
         {
-         "url": "tall/full-av1-06-hold-janusly.fa862ca2.walk",
-         "bytes": 114067
+         "url": "tall/full-av1-06-hold-janusly.8b918090.walk",
+         "bytes": 114044
         },
         {
-         "url": "tall/full-av1-07-walk-4.0a3aaddd.walk",
-         "bytes": 609004
+         "url": "tall/full-av1-07-walk-4.0ec00742.walk",
+         "bytes": 606949
         },
         {
-         "url": "tall/full-av1-08-hold-hackathons.8ffaafbd.walk",
-         "bytes": 101470
+         "url": "tall/full-av1-08-hold-hackathons.374d5462.walk",
+         "bytes": 101330
         },
         {
-         "url": "tall/full-av1-09-walk-5.6adeffb4.walk",
-         "bytes": 473101
+         "url": "tall/full-av1-09-walk-5.ec404d24.walk",
+         "bytes": 474373
         },
         {
-         "url": "tall/full-av1-10-hold-fm.365d55c1.walk",
-         "bytes": 74470
+         "url": "tall/full-av1-10-hold-fm.7d620b3f.walk",
+         "bytes": 75262
         },
         {
-         "url": "tall/full-av1-11-walk-6.59a02e03.walk",
-         "bytes": 468104
+         "url": "tall/full-av1-11-walk-6.b0b44732.walk",
+         "bytes": 465565
         },
         {
-         "url": "tall/full-av1-12-hold-now.c3276933.walk",
-         "bytes": 75124
+         "url": "tall/full-av1-12-hold-now.d7b57ae1.walk",
+         "bytes": 75251
         },
         {
-         "url": "tall/full-av1-13-walk-7.310738e5.walk",
-         "bytes": 475697
+         "url": "tall/full-av1-13-walk-7.0c41a8f5.walk",
+         "bytes": 467326
         },
         {
-         "url": "tall/full-av1-14-hold-next.628cf550.walk",
-         "bytes": 83227
+         "url": "tall/full-av1-14-hold-next.2833ac2f.walk",
+         "bytes": 82321
         }
        ]
       },
       "hevc": {
        "codec": "hvc1.1.6.L90.90",
-       "bytes": 3734794,
+       "bytes": 3796771,
        "files": [
         {
-         "url": "tall/full-hevc-00-hold-first.c2edc6cb.walk",
-         "bytes": 28777
+         "url": "tall/full-hevc-00-hold-first.64078236.walk",
+         "bytes": 46678
         },
         {
-         "url": "tall/full-hevc-01-walk-1.a582f409.walk",
-         "bytes": 322605
+         "url": "tall/full-hevc-01-walk-1.966141e4.walk",
+         "bytes": 373565
         },
         {
-         "url": "tall/full-hevc-02-hold-sjsu.fa0e340a.walk",
-         "bytes": 108988
+         "url": "tall/full-hevc-02-hold-sjsu.4b78b1e6.walk",
+         "bytes": 101900
         },
         {
-         "url": "tall/full-hevc-03-walk-2.5291f494.walk",
-         "bytes": 518114
+         "url": "tall/full-hevc-03-walk-2.12a4e658.walk",
+         "bytes": 532104
         },
         {
-         "url": "tall/full-hevc-04-hold-vtn.01b19662.walk",
-         "bytes": 82474
+         "url": "tall/full-hevc-04-hold-vtn.aae1bf89.walk",
+         "bytes": 81784
         },
         {
-         "url": "tall/full-hevc-05-walk-3.836eefd4.walk",
-         "bytes": 465629
+         "url": "tall/full-hevc-05-walk-3.cb21507f.walk",
+         "bytes": 463445
         },
         {
-         "url": "tall/full-hevc-06-hold-janusly.e3153427.walk",
-         "bytes": 104606
+         "url": "tall/full-hevc-06-hold-janusly.85aab596.walk",
+         "bytes": 105126
         },
         {
-         "url": "tall/full-hevc-07-walk-4.7072f115.walk",
-         "bytes": 513759
+         "url": "tall/full-hevc-07-walk-4.d387a0fe.walk",
+         "bytes": 512729
         },
         {
-         "url": "tall/full-hevc-08-hold-hackathons.92248428.walk",
-         "bytes": 90196
+         "url": "tall/full-hevc-08-hold-hackathons.24d892cd.walk",
+         "bytes": 90377
         },
         {
-         "url": "tall/full-hevc-09-walk-5.14c3e476.walk",
-         "bytes": 418233
+         "url": "tall/full-hevc-09-walk-5.3bf42f88.walk",
+         "bytes": 418380
         },
         {
-         "url": "tall/full-hevc-10-hold-fm.2bcd846e.walk",
-         "bytes": 71205
+         "url": "tall/full-hevc-10-hold-fm.95fe8330.walk",
+         "bytes": 70823
         },
         {
-         "url": "tall/full-hevc-11-walk-6.fc4f2ed7.walk",
-         "bytes": 428723
+         "url": "tall/full-hevc-11-walk-6.3bed6eef.walk",
+         "bytes": 426998
         },
         {
-         "url": "tall/full-hevc-12-hold-now.bfe16088.walk",
-         "bytes": 71659
+         "url": "tall/full-hevc-12-hold-now.6bc82009.walk",
+         "bytes": 70921
         },
         {
-         "url": "tall/full-hevc-13-walk-7.052800cb.walk",
-         "bytes": 440183
+         "url": "tall/full-hevc-13-walk-7.855756d1.walk",
+         "bytes": 432544
         },
         {
-         "url": "tall/full-hevc-14-hold-next.2d2596a4.walk",
-         "bytes": 69643
+         "url": "tall/full-hevc-14-hold-next.f3f7f4b2.walk",
+         "bytes": 69397
         }
        ]
       }
@@ -370,10 +371,10 @@
     72
    ],
    "loop": [
-    12,
+    3,
     72
    ],
-   "fade": 12,
+   "fade": 3,
    "focus": {
     "wide": [
      0.6,
@@ -392,10 +393,10 @@
     288
    ],
    "loop": [
-    228,
+    219,
     288
    ],
-   "fade": 12,
+   "fade": 3,
    "focus": {
     "wide": [
      0.7,
@@ -414,10 +415,10 @@
     504
    ],
    "loop": [
-    444,
+    435,
     504
    ],
-   "fade": 12,
+   "fade": 3,
    "focus": {
     "wide": [
      0.6,
@@ -436,10 +437,10 @@
     720
    ],
    "loop": [
-    660,
+    651,
     720
    ],
-   "fade": 12,
+   "fade": 3,
    "focus": {
     "wide": [
      0.7,
@@ -458,10 +459,10 @@
     936
    ],
    "loop": [
-    876,
+    867,
     936
    ],
-   "fade": 12,
+   "fade": 3,
    "focus": {
     "wide": [
      0.6,
@@ -480,10 +481,10 @@
     1152
    ],
    "loop": [
-    1092,
+    1083,
     1152
    ],
-   "fade": 12,
+   "fade": 3,
    "focus": {
     "wide": [
      0.7,
@@ -502,10 +503,10 @@
     1368
    ],
    "loop": [
-    1308,
+    1299,
     1368
    ],
-   "fade": 12,
+   "fade": 3,
    "focus": {
     "wide": [
      0.6,
@@ -524,10 +525,10 @@
     1728
    ],
    "loop": [
-    1668,
+    1659,
     1728
    ],
-   "fade": 12,
+   "fade": 3,
    "focus": {
     "wide": [
      0.42,
