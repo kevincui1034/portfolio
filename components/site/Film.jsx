@@ -1,36 +1,27 @@
 import { getImageProps } from "next/image";
 import film from "@/lib/film/site.json";
 import { timeline } from "@/lib/film/scroll";
+import Gear, { GearIcon } from "./Gear";
 import { Arrow } from "./Header";
-import Plan from "./Plan";
 import Stage from "./Stage";
 
 const MAIL = "mailto:kevincui1034@gmail.com";
 const RESUME = "/kevincui_resume.pdf";
 
 /*
-  What the room cards say, one per room of the film, in the order he walks through them.
-  `reconstruction` labels the childhood rooms. `alt` describes the room's still for the version without the film.
+  What the cards say, one per level of the film, in order. `rank` is the left of a card's top row, `gear` the right of
+  it. `alt` describes the level's still for the version without the film.
 */
-const ROOMS = {
+const LEVELS = {
   first: {
-    name: "Living room",
-    alt: "A living room at dawn. A toddler holds on to a low round table and looks at the open door.",
-  },
-  eight: {
-    name: "Bedroom, about eight",
-    reconstruction: true,
-    what: "No footage survives.",
-    text: ["Early builds had stability issues."],
-    alt: "A boy on tiptoe places the last plank on a wooden tower taller than he is.",
-  },
-  fifteen: {
-    name: "Bedroom, about fifteen",
-    reconstruction: true,
-    text: ["It’s late on a school night. The homework is open in another window."],
-    alt: "Late at night a teenager in headphones types at two monitors, orange light coming through the blinds.",
+    rank: "Level 1",
+    gear: "No gear yet",
+    name: "Start",
+    alt: "A mountain road at dawn. A man in a grey hoodie stands at the bottom of it, looking up at the first gate.",
   },
   sjsu: {
+    rank: "Level 2",
+    gear: "Spellbook",
     name: "San Jose State University",
     what: "B.S. Data Science",
     text: [
@@ -40,9 +31,11 @@ const ROOMS = {
       ["5 GB", "of Yelp reviews behind that project, Next Boba"],
       ["3 layers", "of our Pokémon predictor were mine, the data, the models, and the app"],
     ],
-    alt: "A classroom in hard afternoon sun. A student draws a line through a scatter plot on the whiteboard.",
+    alt: "Morning on the first terrace. He stands beside a slate board with a scatter plot on it, a spellbook now at his hip.",
   },
   vtn: {
+    rank: "Level 3",
+    gear: "Gauntlets",
     name: "VTN Manufacturing",
     what: "Full-stack software engineering intern, May to August 2025",
     text: [
@@ -53,9 +46,11 @@ const ROOMS = {
       ["6 hours", "of reporting saved each week"],
       ["10%", "cut in revenue leaks"],
     ],
-    alt: "A machine shop with its roll-up door open to the sun. He stands at a CNC machine with a tablet.",
+    alt: "Midday beside a CNC mill and a forge. He wears machined steel gauntlets.",
   },
   janusly: {
+    rank: "Level 4",
+    gear: "Sword",
     name: "Janusly",
     what: "Founding engineer, April 2026 to now",
     text: [
@@ -66,9 +61,11 @@ const ROOMS = {
       ["75%", "lower model input cost from context caching"],
     ],
     links: [["janusly.com", "https://janusly.com"]],
-    alt: "A loft studio in golden evening light. He frames a phone on a tripod, aimed at a small product set.",
+    alt: "Golden evening at a workbench with a phone on a tripod. He holds a sword whose guard is two faces.",
   },
   hackathons: {
+    rank: "Level 5",
+    gear: "Boots",
     name: "Hackathons",
     what: "2026. Lit by laptops.",
     text: ["Each of these started as an empty repo and was a working demo before the clock ran out."],
@@ -77,9 +74,11 @@ const ROOMS = {
       ["Parallax", "https://parallax-tawny-xi.vercel.app/", "4 hours, team of two. Turns one product photo into an exploded 3D diagram you can question."],
       ["Preflight", "https://preflight.butterbase.dev/", "1 day, solo. Reads a repo as a graph and says whether it will survive the deploy."],
     ],
-    alt: "A hall of long tables at three in the morning, lit by laptops. He types while almost everyone else has gone.",
+    alt: "Night. Long tables lit only by laptops. He wears armored boots.",
   },
   fm: {
+    rank: "Level 6",
+    gear: "Armor",
     name: "FM Industries",
     what: "IT Specialist, August to December 2026",
     text: [
@@ -90,34 +89,39 @@ const ROOMS = {
       ["1.84×", "faster responses with speculative decoding"],
       ["2,500", "automated tests on every dashboard change"],
     ],
-    alt: "An office before dawn, half the lights on. He stands at a glass server closet, his face reflected in it.",
+    alt: "Before dawn at a stone gatehouse with one server behind glass. He wears a chest plate and pauldrons.",
+  },
+  now: {
+    rank: "Max level",
+    gear: "Cloak",
+    name: "Now",
+    text: ["I’m building Janusly, and I’m open to the right opportunity."],
+    alt: "Sunrise on the summit. He stands in full gear, a dark cloak moving in the wind.",
   },
   next: {
-    name: "Next room",
-    what: "Materials to be confirmed",
-    text: [
-      "I’m building Janusly, and I’m open to the right opportunity. The kind I’d move for is a team making an AI product, where I’d own the work from the schema to the person using it.",
-    ],
+    rank: "Boss",
+    name: "The next thing",
+    text: ["The kind I’d move for is a team making an AI product, where I’d own the work from the schema to the person using it."],
     links: [
       ["Email me", MAIL, "button"],
       ["LinkedIn", "https://www.linkedin.com/in/kevincui-datascientist/"],
       ["Résumé", RESUME],
     ],
-    alt: "An empty office at sunrise. He puts his bag on the desk, turns around and smiles.",
+    alt: "Seen from behind, he stands at the cliff edge. Across the chasm a colossal creature rises over the mountains.",
   },
 };
 
-// The first room's id is "top": the start of the walk is the top of the page.
+// The first level's id is "top": the start of the film is the top of the page.
 const anchor = (id) => (id === "first" ? "top" : id);
 const external = (href) => (href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {});
 
-/** A room's still, the wide one or the tall one depending on the screen. */
-function Still({ room, alt, first }) {
+/** A level's still, the wide one or the tall one depending on the screen. */
+function Still({ level, alt, first }) {
   const common = { alt, sizes: "100vw", unoptimized: true };
-  const { props: tall } = getImageProps({ ...common, src: room.still.tall, width: film.size.tall[0], height: film.size.tall[1] });
+  const { props: tall } = getImageProps({ ...common, src: level.still.tall, width: film.size.tall[0], height: film.size.tall[1] });
   const { props: wide } = getImageProps({
     ...common,
-    src: room.still.wide,
+    src: level.still.wide,
     width: film.size.wide[0],
     height: film.size.wide[1],
     ...(first ? { loading: "eager", fetchPriority: "high" } : { loading: "lazy" }),
@@ -130,19 +134,26 @@ function Still({ room, alt, first }) {
   );
 }
 
-const two = (n) => String(n).padStart(2, "0");
+/** The top row of a card: the level on the left, and what he has gained by then on the right. */
+const Top = ({ copy, gear }) => (
+  <p className="label-top">
+    <span className="count">{copy.rank}</span>
+    {copy.gear && (
+      <span className="label-gear">
+        {gear && <GearIcon name={gear} />}
+        {copy.gear}
+      </span>
+    )}
+  </p>
+);
 
-function Label({ id, copy, n, of }) {
+/** A level's card. The last level's name is on the boss plate, so its card has no title of its own. */
+function Card({ id, copy, gear, titled }) {
   const title = `${id}-title`;
   return (
     <section className="label" aria-labelledby={title} data-label>
-      <p className="label-top">
-        <span className="count" aria-hidden="true">
-          {two(n)} / {two(of)}
-        </span>
-        {copy.reconstruction && <span className="label-note">Reconstruction</span>}
-      </p>
-      <h2 id={title}>{copy.name}</h2>
+      <Top copy={copy} gear={gear} />
+      {titled && <h2 id={title}>{copy.name}</h2>}
       {copy.what && <p className="label-what">{copy.what}</p>}
       {copy.text.map((t) => (
         <p key={t}>{t}</p>
@@ -183,82 +194,73 @@ function Label({ id, copy, n, of }) {
   );
 }
 
-/*
-  His name, painted on the wall of the first room, and the lines under it. Each piece marked data-wall is carried by
-  the wall on its own: the paint is multiplied into the picture, the pills over it are not.
-*/
-function Wall() {
-  return (
-    <>
-      <h1 className="name" data-wall>
-        <span>Kevin</span> <span>Cui</span>
-      </h1>
-      <section className="lead label" aria-label="Introduction" data-label>
-        <p className="lead-open" data-wall>
-          <span className="chip chip-open">Open to the right opportunity</span>
-        </p>
-        <p className="lead-text" data-wall>
-          Full-stack AI engineer in San Jose, California. I’m&nbsp;building Janusly.
-        </p>
-        <p className="label-links lead-links" data-wall>
-          <a className="pill pill-dark" href="#work">
-            Straight to the work
-          </a>
-          <a className="pill pill-glass" href={RESUME}>
-            Résumé
-          </a>
-          <a className="pill pill-glass lead-mail" href={MAIL}>
-            Email
-          </a>
-        </p>
-      </section>
-    </>
-  );
-}
-
-// Where his head, the door and the top of the skirting are on the first frame, as fractions of the picture, per format.
-const nameBox = Object.fromEntries(
-  Object.entries(film.name).flatMap(([format, { head, door, floor }]) => [
-    [`--head-${format}`, head],
-    [`--door-${format}`, door],
-    [`--floor-${format}`, floor],
-  ]),
+/** The first level's card, under his name. */
+const FirstCard = ({ copy }) => (
+  <section className="label lead" aria-label="Introduction" data-label data-on="">
+    <Top copy={copy} />
+    <p className="lead-open">
+      <span className="chip chip-open">Open to the right opportunity</span>
+    </p>
+    <p>Full-stack AI engineer in San Jose, California. I’m&nbsp;building Janusly.</p>
+    <p className="label-links">
+      <a className="pill pill-main" href="#work">
+        Straight to the work
+      </a>
+      <a className="pill pill-quiet" href={RESUME}>
+        Résumé
+      </a>
+      <a className="pill pill-quiet lead-mail" href={MAIL}>
+        Email
+      </a>
+    </p>
+  </section>
 );
 
 const Film = () => {
   const { total } = timeline(film.timeline);
-  const [fx, fy] = film.rooms[0].focus.wide;
-  const [tx, ty] = film.rooms[0].focus.tall;
-  const names = film.rooms.map(({ id }) => ({ id: anchor(id), name: ROOMS[id].name }));
 
   return (
-    <div
-      className="film"
-      data-film
-      style={{ "--screens": total.toFixed(3), "--fx-wide": fx, "--fy-wide": fy, "--fx-tall": tx, "--fy-tall": ty, ...nameBox }}
-    >
+    <div className="film" data-film style={{ "--screens": total.toFixed(3) }}>
       <div className="film-track" data-track>
         <div className="film-frame" data-frame>
           <canvas className="film-canvas" aria-hidden="true" data-canvas />
-          <ol className="rooms">
-            {film.rooms.map((room, i) => (
-              <li
-                key={room.id}
-                id={anchor(room.id)}
-                className={`room room-${room.id}`}
-                data-room={room.id}
-                data-card={room.card ?? undefined}
-                data-poster={i === 0 ? "" : undefined}
-              >
-                <div className="room-view">
-                  <Still room={room} alt={ROOMS[room.id].alt} first={i === 0} />
-                  {i === 0 && <Wall />}
-                </div>
-                {i > 0 && <Label id={room.id} copy={ROOMS[room.id]} n={i + 1} of={film.rooms.length} />}
-              </li>
-            ))}
+          <ol className="levels">
+            {film.levels.map((level, i) => {
+              const { id, gear, card, focus } = level;
+              const copy = LEVELS[id];
+              const first = i === 0, last = i === film.levels.length - 1;
+              return (
+                <li
+                  key={id}
+                  id={anchor(id)}
+                  className={`level level-${id}`}
+                  data-level={id}
+                  data-card={card}
+                  data-rank={copy.rank}
+                  data-name={copy.name}
+                  data-poster={first ? "" : undefined}
+                  style={{ "--fx-wide": focus.wide[0], "--fy-wide": focus.wide[1], "--fx-tall": focus.tall[0], "--fy-tall": focus.tall[1] }}
+                >
+                  <div className="level-view">
+                    <Still level={level} alt={copy.alt} first={first} />
+                    {first && (
+                      <h1 className="title" data-title>
+                        <span>Kevin</span> <span>Cui</span>
+                      </h1>
+                    )}
+                    {last && (
+                      <h2 className="boss" id={`${id}-title`} data-boss>
+                        {copy.name}
+                        <span className="boss-bar" />
+                      </h2>
+                    )}
+                  </div>
+                  {first ? <FirstCard copy={copy} /> : <Card id={id} copy={copy} gear={gear} titled={!last} />}
+                </li>
+              );
+            })}
           </ol>
-          <Plan names={names} />
+          <Gear rank={LEVELS.first.rank} name={LEVELS.first.name} />
           <p className="hint" aria-hidden="true" data-hint>
             Scroll
           </p>

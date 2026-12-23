@@ -1,6 +1,6 @@
 /*
   The film is the interface; everything else is a quiet caption. The page takes its light from the film: dark glass
-  floats over it, then the work is shown in a bright, warm gallery that rises out of the last room, and the page ends
+  floats over it, then the work is shown in a bright, warm gallery that rises out of the film's last picture, and the page ends
   in black, by the door. One typeface, Inter. Few boxes, few borders, more type and space. No gradients, nothing glows.
 */
 
@@ -24,7 +24,7 @@
   --muted-ink: #5f5e5a;            /* 6.2:1, 5.6:1 */
   --dim-ink: #6b6a66;              /* dates and stacks: 5.2:1, 4.7:1 */
 
-  /* Only the availability dot, the camera's room on the plan, and the focus outline over the film and on black. */
+  /* Only the availability dot, the current level on the gear bar, and the focus outline over the film and on black. */
   --accent: #3ecf8e;               /* 9.9:1 on --bg */
   --accent-deep: #00593a;          /* selection */
 
@@ -45,9 +45,6 @@
   --on-fill: var(--ink);           /* 18.9:1 on white, 14.7:1 hovered */
   --focus: var(--accent);
 
-  --paint: #665444;                /* the name on the first wall, multiplied into the picture: light enough for the wall's light to show through, 3.5:1 at its darkest place */
-  --paint-small: #31251a;          /* the line under it, a shade darker to hold 4.5:1 */
-
   --r-picture: 16px;
   --r-card: 24px;
   --r-panel: 32px;
@@ -57,8 +54,6 @@
   --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
   --edge: clamp(16px, 3.2vw, 40px);          /* cards and controls sit 32 to 40 px from the edges on a desktop */
   --head-h: 60px;                  /* the band the header's capsule is centred in */
-  --plan-w: clamp(156px, 13vw, 208px);
-  --plan-bottom: calc(var(--head-h) + 12px + var(--plan-w) * 0.88 + 32px);
   --measure: 1240px;
   --space: clamp(96px, 11.2vw, 160px);       /* above a section */
 }
@@ -86,7 +81,6 @@
 @media (max-width: 699px), (max-height: 699px) {
   :root {
     --head-h: 56px;
-    --plan-bottom: calc(var(--head-h) + 56px);
   }
 }
 
@@ -158,7 +152,7 @@ img, svg, canvas {
   outline-offset: 3px;
 }
 
-/* Over the picture the green alone can vanish into a bright wall, so it gets a dark ring on both sides. */
+/* Over the picture the green alone can vanish into a bright patch, so it gets a dark ring on both sides. */
 .film :focus-visible,
 .head :focus-visible,
 .skip:focus-visible {
@@ -230,27 +224,6 @@ img, svg, canvas {
 
 .pill-quiet:hover {
   border-color: currentColor;
-}
-
-.pill-glass {
-  border-color: var(--glass-line);
-  background: var(--glass);
-  -webkit-backdrop-filter: var(--blur);
-  backdrop-filter: var(--blur);
-  color: #fff;
-}
-
-.pill-glass:hover {
-  background: rgb(12 12 13 / 0.9);
-}
-
-.pill-dark {
-  background: var(--bg);
-  color: #fff;
-}
-
-.pill-dark:hover {
-  background: #262628;
 }
 
 /* A text link: the words underlined by a hairline, in full on hover. The arrow is a box of its own, so the line stops before it. */
@@ -418,42 +391,39 @@ img, svg, canvas {
 
 /* ---------- the film ---------- */
 
-/*
-  Picture coordinates. --px is one pixel of the film on screen with the picture covering its box, and --film-x,
-  --film-y where the picture's corner lands, so anything can be placed on the film itself, in pure CSS.
-*/
 .film {
-  --fw: 1920;
-  --fh: 1080;
-  --fx: var(--fx-wide);
-  --fy: var(--fy-wide);
-  --head: var(--head-wide);
-  --door: var(--door-wide);
-  --floor: var(--floor-wide);
-  --px: max(calc(100cqw / var(--fw)), calc(100cqh / var(--fh)));
-  --film-w: calc(var(--fw) * var(--px));
-  --film-h: calc(var(--fh) * var(--px));
-  --film-x: calc((100cqw - var(--film-w)) * var(--fx));
-  --film-y: calc((100cqh - var(--film-h)) * var(--fy));
+  --head-foot: calc(var(--head-h) / 2 + 22px);      /* the foot of the header's capsule */
+  --bar-w: 334px;                                   /* the gear bar: seven targets of 44 px, its padding and hairlines */
+  --bar-foot: calc(var(--head-h) + 114px);
 }
 
-@media (orientation: portrait) {
+@media (max-width: 699px), (max-height: 699px) {
   .film {
-    --fw: 864;
-    --fh: 1728;
-    --fx: var(--fx-tall);
-    --fy: var(--fy-tall);
-    --head: var(--head-tall);
-    --door: var(--door-tall);
-    --floor: var(--floor-tall);
+    --bar-w: 44px;                                  /* the button that opens it */
+    --bar-foot: calc(var(--head-h) + 52px);
   }
 }
 
-.room {
+@media (max-width: 699px), (max-height: 599px) {
+  .film {
+    --head-foot: calc(var(--head-h) / 2 + 24px);
+  }
+}
+
+.level {
+  --fx: var(--fx-wide);
+  --fy: var(--fy-wide);
   position: relative;
 }
 
-.room-view {
+@media (orientation: portrait) {
+  .level {
+    --fx: var(--fx-tall);
+    --fy: var(--fy-tall);
+  }
+}
+
+.level-view {
   position: relative;
   overflow: hidden;
   container-type: size;
@@ -468,86 +438,120 @@ img, svg, canvas {
   object-position: calc(var(--fx) * 100%) calc(var(--fy) * 100%);
 }
 
-/* ---------- the name on the wall ---------- */
+/* ---------- the title ---------- */
 
 /*
-  Laid out on the first frame, then lib/film/stage.js carries it with the wall. Wide: as big as a sign painter would
-  make it, its caps a twelfth of the height from the top (and clear of the header), its stem on the cards' edge, left
-  of the sun. Past 2.2:1 the wall is wider than the name needs, so the height cap grows with it, from 27cqh to 30cqh.
-  The last cap keeps the lines under it above the skirting. Inter at 700 and display size: caps start 0.066em into the
-  line box, the K's side bearing is 0.054em, and from the top of the caps to the foot of "Cui" is 1.588em.
-  Tall: as large as two lines fit above his head and left of the door (both from the film's camera).
+  Set over the sky of the first picture, its stem on the cards' left edge. Inter at 700 and display size: caps start
+  0.066em into the line box, the K's side bearing is 0.054em, "Kevin" is 2.4em wide, and from the top of the caps to
+  the foot of "Cui" is 1.588em. --under is what the first card takes at the bottom of the picture, with a little air.
 */
-.room-first .room-view {
-  --lead-fs: clamp(15px, calc(25 * var(--px)), 19px);
+.title {
   --caps: 8.33cqh;
-  --floor-y: calc(var(--film-y) + var(--floor) * var(--film-h));
-  /* under the name: a gap, the chip, the line, the pills, and a little wall before the skirting */
-  --lead-h: calc(5.3 * var(--lead-fs) + 30px + 44px + 14px);
-  --name-size: min(16cqw, clamp(27cqh, 26cqw - 30.2cqh, 30cqh));
-  --left: var(--edge);
-  --top: calc(var(--caps) - 0.066 * var(--name-size));
-  --right: calc(var(--film-x) + var(--door) * var(--film-w));
-}
-
-html.live .room-first .room-view {
-  --caps: max(8.33cqh, var(--head-h) + 24px);
-}
-
-/* Painted: the lines under the name end above the skirting. */
-@media (orientation: landscape) and (min-height: 600px) {
-  .room-first .room-view {
-    --name-size: min(16cqw, clamp(27cqh, 26cqw - 30.2cqh, 30cqh), (var(--floor-y) - var(--caps) - var(--lead-h)) / 1.66);
-  }
-}
-
-/* Phones held sideways: the lines under the name are a card in the corner, and "Cui" ends above it. */
-@media (orientation: landscape) and (max-height: 599px) {
-  .room-first .room-view {
-    --name-size: min(16cqw, 27cqh, (100cqh - var(--edge) - 148px - var(--caps)) / 1.588);
-  }
-
-  html.live .room-first .room-view {
-    --caps: max(8.33cqh, var(--head-h) + 14px);
-    --name-size: min(16cqw, 27cqh, (100svh - var(--edge) - 148px - var(--caps)) / 1.588);
-  }
-
-  .lead-open {
-    display: none;
-  }
-}
-
-@media (orientation: portrait) {
-  .room-first .room-view {
-    --top: calc(var(--head-h) + 2px);
-    --above: calc(var(--film-y) + var(--head) * var(--film-h) - 16px);
-    --name-size: min(calc((var(--right) - var(--left) - 14px) / 2.6), calc((var(--above) - var(--top)) / 1.66));
-  }
-}
-
-.name {
-  --on-wall: 1;
+  --low: 100cqh;
+  --under: calc(var(--edge) + 236px);
+  --title-size: min(15cqw, 26cqh, (var(--low) - var(--under) - var(--caps)) / 1.588);
   position: absolute;
   z-index: 2;
-  top: var(--top);
-  left: var(--left);
-  margin-left: -0.054em;          /* the K's side bearing, so its stem sits on the edge */
-  color: var(--paint);
-  font-size: var(--name-size);
+  top: calc(var(--caps) - 0.066 * var(--title-size));
+  left: var(--edge);
+  margin-left: -0.054em;
+  color: var(--text);
+  font-size: var(--title-size);
   font-weight: 700;
   line-height: 0.86;
   letter-spacing: -0.045em;
   white-space: nowrap;
-  mix-blend-mode: multiply;
-  transform-origin: 0 0;
   pointer-events: none;
 }
 
-.name span {
+.title span {
   display: block;
 }
 
-/* ---------- room cards ---------- */
+html.live .title {
+  --caps: max(8.33cqh, var(--head-foot) + 24px);
+  --low: 100svh;
+}
+
+/* Phones held sideways: as large as the first card leaves it. Without the film that card is under the picture. */
+@media (orientation: landscape) and (max-height: 599px) {
+  .title {
+    --under: 0px;
+  }
+
+  html.live .title {
+    --under: calc(var(--edge) + 174px);
+  }
+}
+
+/* Upright: across the width, clear of the gear beside it, and above the sheet. */
+@media (orientation: portrait) {
+  .title {
+    --beside: 0px;
+    --title-size: min((100cqw - 2 * var(--edge) - var(--beside)) / 2.4, (55svh - var(--caps) - 16px) / 1.588);
+  }
+
+  html.live .title {
+    --beside: calc(var(--bar-w) + 12px);
+  }
+}
+
+/* ---------- the boss plate ---------- */
+
+/* The last level's heading: its name over a bar. lib/film/stage.js runs --boss from 0 to 1 and both follow it. */
+.boss {
+  --boss: 1;
+  position: absolute;
+  z-index: 3;
+  top: 24px;
+  right: 0;
+  left: 0;
+  width: min(420px, 60vw);
+  margin-inline: auto;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
+  opacity: calc(var(--boss) * 4);           /* in full by the time a quarter of the bar is */
+  pointer-events: none;
+}
+
+.boss-bar {
+  display: block;
+  height: 6px;
+  margin-top: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--glass);
+}
+
+.boss-bar::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: #fff;
+  transform: scaleX(var(--boss));
+  transform-origin: 0 0;
+}
+
+/* On a screen too narrow for both, the bar gives way to the gear beside it. */
+html.live .boss {
+  --boss: 0;
+  top: calc(var(--head-foot) + 16px);
+  width: min(420px, 60vw, 100cqw - 2 * (var(--edge) + var(--bar-w) + 16px));
+}
+
+/* Tablets upright have no room left beside the gear, so the plate goes under it. */
+@media (min-width: 700px) and (max-width: 959px) and (min-height: 700px) {
+  html.live .boss {
+    top: calc(var(--bar-foot) + 16px);
+    width: min(420px, 60vw);
+  }
+}
+
+/* ---------- level cards ---------- */
 
 .label {
   --fit: 1;
@@ -566,15 +570,33 @@ html.live .room-first .room-view {
 
 .label-top {
   display: flex;
-  align-items: baseline;
+  align-items: center;
+  justify-content: space-between;
   margin-bottom: 0.5em;
 }
 
-/* "Reconstruction", plain, at the other end of the counter's row. */
-.label-note {
-  margin-left: auto;
+/* What he has gained, at the other end of the level's row. */
+.label-gear {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
   color: var(--muted-glass);
   font-size: 0.8125em;
+}
+
+.gear-icon {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.label-gear .gear-icon {
+  width: 16px;
+  height: 16px;
 }
 
 .label h2 {
@@ -598,6 +620,11 @@ html.live .room-first .room-view {
 
 .label > h2 + p:not(.label-what) {
   margin-top: 0.6em;
+}
+
+/* A card without a title starts right under its top row. */
+.film .level .label > .label-top + p {
+  margin-top: 0;
 }
 
 .label-list {
@@ -746,9 +773,24 @@ html.live .room-first .room-view {
   }
 }
 
-/* A card too tall for its place drops its room counter first (lib/film/stage.js), then its text gets smaller. */
-.label[data-tight] .label-top:not(:has(.label-note)),
-.label[data-tight] .label-top .count {
+/* The first card: the chip, the line, the pills. */
+.lead .label-links {
+  gap: 0.5em;
+}
+
+/* Email is in the header; where the header has no room for it, it's here. */
+.lead-mail {
+  display: none;
+}
+
+@media (max-width: 699px), (max-height: 599px) {
+  .lead-mail {
+    display: inline-flex;
+  }
+}
+
+/* A card too tall for its place drops its top row first (lib/film/stage.js), then its text gets smaller. */
+.label[data-tight] .label-top {
   display: none;
 }
 
@@ -769,14 +811,14 @@ html.live .film-frame {
 }
 
 /* Everything is laid out against the frame itself, so the picture, the canvas and what sits on them stack together. */
-html.live .room,
-html.live .room-view {
+html.live .level,
+html.live .level-view {
   position: static;
   overflow: visible;
   container-type: normal;
 }
 
-html.live .room:not([data-poster]) .still {
+html.live .level:not([data-poster]) .still {
   display: none;
 }
 
@@ -789,8 +831,7 @@ html.live .film-canvas {
 }
 
 /* Cards live inside the small viewport: on phones the frame is taller than what shows above the toolbar. */
-html.live .room > .label,
-html.live .lead {
+html.live .level > .label {
   position: absolute;
   z-index: 3;
   bottom: calc(100lvh - 100svh + var(--edge));
@@ -800,160 +841,41 @@ html.live .lead {
   overscroll-behavior: contain;
 }
 
-html.live .room > .label {
-  opacity: 0;
-}
-
-/* A card in the right corner stays clear of the floor plan above it. */
+/* A card in the right corner stays clear of the gear bar above it. */
 html.live [data-card="right"] > .label {
   right: var(--edge);
-  max-height: calc(100svh - var(--plan-bottom) - 2 * var(--edge));
+  max-height: calc(100svh - var(--bar-foot) - 2 * var(--edge));
 }
 
-html.live [data-card="left"] > .label,
-html.live .lead {
+html.live [data-card="left"] > .label {
   left: var(--edge);
 }
 
-/* At the hackathon his laptop sits just right of the card's corner. On a narrow screen the card gives way to it. */
+/* The hackathon's card is the longest. On a narrow screen it gives way to him and the tables. */
 @media (orientation: landscape) and (min-height: 600px) {
-  html.live .room-hackathons > .label {
+  html.live .level-hackathons > .label {
     width: min(416px, 35cqw);
   }
 }
 
-/* Nothing faded out takes a click. Focus still reaches it, and brings its room back. */
-html.live .room > .label:not([data-on]),
-html.live .lead[data-off],
-html.live [data-wall][data-off] {
+/*
+  Hidden until lib/film/stage.js sets how far each has faded in (the first is there from the start). Nothing faded out
+  takes a click. Focus still reaches it, and brings its level back.
+*/
+html.live .label:not([data-on]) {
+  opacity: 0;
   pointer-events: none;
 }
 
 html:not(.live) .film-canvas,
-html:not(.live) .plan,
+html:not(.live) .gear,
 html:not(.live) .hint {
   display: none;
 }
 
-/* The lines under the name, as a card (phones, short screens): the pills turn into the card's own. */
-.lead .pill-dark {
-  background: #fff;
-  color: var(--ink);
-}
-
-.lead .label-links {
-  gap: 0.5em;
-}
-
-/* Email is in the header; where the header has no room for it, it's here. */
-.lead-mail {
-  display: none;
-}
-
-@media (max-width: 699px), (max-height: 599px) {
-  .lead-mail {
-    display: inline-flex;
-  }
-}
-
-.lead .pill-glass {
-  border-color: var(--line-strong);
-  background: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-
-.lead-open {
-  margin-bottom: 0.7em;
-}
-
-/*
-  Painted on the wall when there's room. Every piece is carried by the wall on its own: the line is multiplied into
-  the picture like the name, the chip and the pills float over it. The section itself makes no stacking context, so
-  the paint still reaches the picture.
-*/
-@media (orientation: landscape) and (min-height: 600px) {
-  .film .room-first .lead {
-    position: absolute;
-    z-index: auto;
-    top: calc(var(--caps) + 1.588 * var(--name-size) + 0.6 * var(--lead-fs));
-    bottom: auto;
-    left: var(--left);
-    width: max-content;
-    max-width: none;
-    max-height: none;
-    padding: 0;
-    overflow: visible;
-    border: 0;
-    border-radius: 0;
-    background: none;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    box-shadow: none;
-    font-size: var(--lead-fs);
-    line-height: 1.45;
-  }
-
-  .film .room-first .lead > * {
-    --on-wall: 1;
-    position: relative;
-    z-index: 2;
-    width: fit-content;
-    transform-origin: 0 0;
-  }
-
-  .film .room-first .lead-open {
-    margin-bottom: 0.8em;
-  }
-
-  .film .room-first .lead-open .chip {
-    min-height: 30px;
-    padding: 0 12px;
-    background: var(--glass);
-    -webkit-backdrop-filter: var(--blur);
-    backdrop-filter: var(--blur);
-    font-size: 13px;
-  }
-
-  .film .room-first .lead-text {
-    max-width: 21em;
-    color: var(--paint-small);
-    font-weight: 500;
-    mix-blend-mode: multiply;
-  }
-
-  .film .room-first .lead-links {
-    margin-top: 1em;
-    gap: 10px;
-  }
-
-  .film .room-first .lead .pill {
-    min-height: 44px;
-    padding: 0 20px;
-    font-size: 15px;
-  }
-
-  .film .room-first .lead .pill-dark {
-    background: var(--bg);
-    color: #fff;
-  }
-
-  .film .room-first .lead .pill-dark:hover {
-    background: #262628;
-  }
-
-  .film .room-first .lead .pill-glass {
-    border-color: var(--glass-line);
-    background: var(--glass);
-    -webkit-backdrop-filter: var(--blur);
-    backdrop-filter: var(--blur);
-  }
-}
-
 /* Phones: the card is a sheet across the bottom, at most 45% of the height. Its text gets smaller before anything scrolls. */
 @media (orientation: portrait) {
-  html.live .room > .label,
-  html.live .lead {
+  html.live .level > .label {
     right: 0;
     bottom: calc(100lvh - 100svh);
     left: 0;
@@ -966,64 +888,73 @@ html:not(.live) .hint {
 }
 
 /*
-  Phones held sideways: the card takes the full height of its side, the plan's button moves to the other. 420 px leaves
-  him and his table in view and keeps the smallest text of the longest card at 13 px.
+  Phones held sideways: the card takes the full height of its side, the gear's button moves to the other. 420 px keeps
+  the smallest text of the longest card at 13 px.
 */
 @media (orientation: landscape) and (max-height: 599px) {
-  html.live .room > .label,
-  html.live .lead {
+  html.live .level > .label {
     width: min(420px, 58cqw);
     max-height: calc(100svh - var(--head-h) - 2 * var(--edge));
     padding: 0.85em 1.1em 1em;
   }
 
-  html.live .film-frame[data-card="right"] .plan {
+  html.live .film-frame[data-card="right"] .gear {
     right: auto;
     left: var(--edge);
   }
 
-  /* In San Jose State he writes on the board in the middle of the picture: a narrower card keeps his hand in view. */
-  html.live .room-sjsu > .label {
+  /* San Jose State has less to say: a narrower card keeps more of him and the board in view. */
+  html.live .level-sjsu > .label {
     width: min(372px, 50cqw);
   }
 
   /*
-    At the hackathon his laptop is in the middle and the card is the longest. Sideways it names the three projects in a
-    row and leaves what they do to the version below, so the laptop and his hands stay in view.
+    The hackathon's card is the longest. Sideways it names the three projects in a row and leaves what they do to the
+    version below, so he stays in view.
   */
-  html.live .room-hackathons > .label {
+  html.live .level-hackathons > .label {
     width: min(258px, 31cqw);
   }
 
-  html.live .room-hackathons .label-about {
+  html.live .level-hackathons .label-about {
     display: none;
   }
 
   /* All three on one line, so their 44 px targets don't meet. */
-  html.live .room-hackathons .label-list {
+  html.live .level-hackathons .label-list {
     display: flex;
     flex-wrap: wrap;
     gap: 0.35em 0.9em;
     font-size: 0.9375em;
   }
 
-  html.live .room-hackathons .label-list li + li {
+  html.live .level-hackathons .label-list li + li {
     margin-top: 0;
+  }
+
+  /* The chip would leave the title too little height. The card at the summit says it too. */
+  html.live .lead-open {
+    display: none;
+  }
+
+  /* The last card ends under the boss plate. */
+  html.live .level-next > .label {
+    max-height: calc(100svh - var(--head-foot) - 62px - var(--edge));
   }
 }
 
-/* ---------- the floor plan ---------- */
+/* ---------- the gear bar ---------- */
 
-.plan {
+.gear {
   position: absolute;
   z-index: 4;
   top: calc(var(--head-h) + 12px);
   right: var(--edge);
 }
 
-.plan-map {
-  width: var(--plan-w);
-  padding: 12px 12px 10px;
+.gear-bar {
+  width: var(--bar-w);
+  padding: 10px 12px;
   border: 1px solid var(--glass-line);
   border-radius: 20px;
   background: var(--glass-card);
@@ -1033,108 +964,94 @@ html:not(.live) .hint {
   color: var(--text);
 }
 
-.plan-drawing {
-  position: relative;
+/* Seven equal columns, so the line's stops (lib/film/stage.js) fall on the middle of each icon at every width. */
+.gear-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  justify-items: center;
 }
 
-.plan-drawing svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
+/* The target is 44 px, the disc inside it 36. */
+.gear-row a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  max-width: 100%;
+  height: 44px;
+  padding: 4px;
+  border-radius: 50%;
+  background-clip: content-box;
+  color: rgb(255 255 255 / 0.4);
+  transition: background-color 150ms, color 150ms;
 }
 
-.plan-room {
-  fill: transparent;
+.gear-row a[data-gained] {
+  color: #fff;
 }
 
-.plan-room[data-here] {
-  fill: var(--accent);
+.gear-row a:hover {
+  background-color: rgb(255 255 255 / 0.12);
 }
 
-.plan-walls {
-  fill: none;
-  stroke: rgb(255 255 255 / 0.92);
-  stroke-width: 1.5px;
-  stroke-linecap: square;
-  vector-effect: non-scaling-stroke;
+.gear-row a[aria-current] {
+  background-color: var(--accent);
+  color: var(--bg);
 }
 
-.plan-glass,
-.plan-swing {
-  fill: none;
-  stroke: rgb(255 255 255 / 0.55);
-  stroke-width: 0.75px;
-  vector-effect: non-scaling-stroke;
+/* A level just gained: white for a moment, then the accent. */
+.gear-row a[data-up] {
+  background-color: #fff;
 }
 
-/* His walk so far. In meters, so it reads at every size of the drawing. */
-.plan-walk {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 0.2;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-  stroke-dasharray: 1 1;
-  stroke-dashoffset: 1;
+/* The outline runs around the disc, inside the target, so it never covers the icon beside it. */
+.gear .gear-row a:focus-visible {
+  outline-offset: -2px;
+  box-shadow: 0 0 0 2px rgb(10 10 10 / 0.92);
 }
 
-.plan-him {
-  fill: #fff;
+.gear-line {
+  height: 2px;
+  margin-top: 8px;
+  background: var(--line-strong);
 }
 
-/* Inside the green room he is drawn dark, so he holds against it. */
-.plan-inside .plan-walk {
-  stroke: var(--bg);
-}
-
-.plan-inside .plan-him {
-  fill: var(--bg);
-}
-
-.plan-rooms a {
-  position: absolute;
+.gear-line::before {
+  content: "";
   display: block;
-  border-radius: 2px;
+  height: 100%;
+  background: #fff;
+  transform: scaleX(var(--progress, 0));
+  transform-origin: 0 0;
 }
 
-.plan-rooms a:hover {
-  background: rgb(255 255 255 / 0.16);
-}
-
-.plan .plan-rooms a:focus-visible {
-  outline-offset: 0;
-  box-shadow: none;
-}
-
-.plan-where {
-  /* A name with a word too long for the room beside the counter (Manufacturing, at 1024) goes under it whole. */
+.gear-where {
   display: flex;
-  flex-wrap: wrap;
   align-items: baseline;
-  gap: 0 8px;
+  justify-content: space-between;
+  gap: 12px;
   margin-top: 8px;
   font-size: 13px;
   font-weight: 550;
-  line-height: 1.35;
+  line-height: 18px;
 }
 
-.plan-where .count {
+.gear-where .count {
   font-size: 12px;
   font-weight: 400;
   white-space: nowrap;
 }
 
-.plan-toggle {
+.gear-toggle {
   display: none;
 }
 
-/* Small or short screens: a round 44 px button that opens the same plan at full width. */
+/* Small or short screens: a round 44 px button that opens the same bar across the width. */
 @media (max-width: 699px), (max-height: 699px) {
-  .plan {
+  .gear {
     top: calc(var(--head-h) + 8px);
   }
 
-  .plan-toggle {
+  .gear-toggle {
     display: grid;
     place-items: center;
     width: 44px;
@@ -1152,41 +1069,33 @@ html:not(.live) .hint {
     transition: background-color 150ms, color 150ms;
   }
 
-  .plan-toggle svg {
-    width: 22px;
-    height: 22px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.6;
-  }
-
-  .plan-toggle[aria-expanded="true"] {
+  .gear-toggle[aria-expanded="true"] {
     background: #fff;
     color: var(--bg);
   }
 
-  .plan-map {
+  .gear-bar {
     display: none;
     position: fixed;
     top: calc(var(--head-h) + 60px);
     right: var(--edge);
     left: var(--edge);
     width: auto;
-    padding: 16px;
+    padding: 12px 8px;
   }
 
-  .plan-toggle[aria-expanded="true"] + .plan-map {
+  .gear-toggle[aria-expanded="true"] + .gear-bar {
     display: block;
   }
 
-  .plan-drawing {
-    width: min(100%, calc((100svh - var(--head-h) - 150px) * var(--plan-ratio)));
+  /* On a wide, short screen the row stays together in the middle. */
+  .gear-bar > * {
+    max-width: 440px;
     margin-inline: auto;
   }
 
-  .plan-where {
-    justify-content: center;
-    margin-top: 12px;
+  .gear-where {
+    padding-inline: 8px;
     font-size: 14px;
   }
 }
@@ -1230,26 +1139,26 @@ html:not(.live) .hint {
 
 /* ---------- the film, as stills ---------- */
 
-/* Without the film: the nine stills one under the other, large and rounded, each with its card. */
+/* Without the film: the eight stills one under the other, large and rounded, each with its card. */
 html:not(.live) .film {
   padding: calc(var(--head-h) + var(--edge)) var(--edge) 0;
 }
 
-html:not(.live) .rooms {
+html:not(.live) .levels {
   display: grid;
   gap: clamp(24px, 4vw, 56px);
   max-width: 1680px;
   margin-inline: auto;
 }
 
-html:not(.live) .room-view {
+html:not(.live) .level-view {
   height: min(calc((100vw - 2 * var(--edge)) * 0.5625), calc(100svh - var(--head-h) - 2 * var(--edge)));
   border: 1px solid var(--line);
   border-radius: var(--r-card);
   background: var(--surface);
 }
 
-html:not(.live) .room > .label {
+html:not(.live) .level > .label {
   position: absolute;
   bottom: var(--edge);
   width: min(416px, 100% - 2 * var(--edge));
@@ -1263,19 +1172,12 @@ html:not(.live) [data-card="left"] > .label {
   left: var(--edge);
 }
 
-html:not(.live) .lead {
-  position: absolute;
-  right: var(--edge);
-  bottom: var(--edge);
-  left: var(--edge);
-}
-
 @media (orientation: portrait), (max-width: 699px) {
-  html:not(.live) .room-view {
+  html:not(.live) .level-view {
     height: min(calc((100vw - 2 * var(--edge)) * 2), 86svh);
   }
 
-  html:not(.live) .room > .label {
+  html:not(.live) .level > .label {
     position: static;
     width: auto;
     margin-top: 12px;
@@ -1284,22 +1186,15 @@ html:not(.live) .lead {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-
-  /* The lines under the name live inside the picture's box, so they stay on it, across the bottom. */
-  html:not(.live) .lead {
-    right: 12px;
-    bottom: 12px;
-    left: 12px;
-  }
 }
 
 /* A phone held sideways: the stills keep their whole width, and the cards go under them. */
 @media (orientation: landscape) and (max-height: 599px) {
-  html:not(.live) .room-view {
+  html:not(.live) .level-view {
     height: calc((100vw - 2 * var(--edge)) * 0.5625);
   }
 
-  html:not(.live) .room > .label {
+  html:not(.live) .level > .label {
     position: static;
     width: auto;
     margin-top: 12px;
