@@ -7,8 +7,8 @@
 //
 // <frames> is a folder of numbered PNGs, frame 1 first, or a lossless video. FILM_DIR names the film folder
 // (plan/plan.json, plan/camera.json, web/pack.mjs). Needs ffmpeg with libsvtav1 and libx265.
-// Extra options go straight to pack.mjs for the real formats, for example --crf 36, or --pixel 4 --fade 3 for
-// pixel art whose cells are four film pixels across and whose holds already end where they begin.
+// Extra options go straight to pack.mjs for the real formats, for example --crf 36, or --pixel 6 --fade 3 for
+// pixel art whose cells are six film pixels across and whose holds already end where they begin.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
