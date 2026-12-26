@@ -17,7 +17,7 @@ const LEVELS = {
     rank: "Level 1",
     gear: "No gear yet",
     name: "Start",
-    alt: "A mountain road before dawn. A man in a plain linen tunic stands at the foot of the first steps, looking up at a stone gate.",
+    alt: "A bright day on a grassy hilltop. A man in a plain linen tunic shades his eyes with one hand and looks out over the valley, toward the academy below.",
   },
   sjsu: {
     rank: "Level 2",
@@ -31,7 +31,7 @@ const LEVELS = {
       ["5 GB", "of Yelp reviews behind that project, Next Boba"],
       ["3 layers", "of our Pokémon predictor were mine, the data, the models, and the app"],
     ],
-    alt: "Morning at a mountain academy. He reads a long scroll while open books hang in the air around him, a spellbook now at his hip.",
+    alt: "The academy’s library, wood and stone with books to the rafters. In a blue apprentice’s robe he casts from an open spellbook, a ring of runes glowing before his palm and books lifting into the air.",
   },
   vtn: {
     rank: "Level 3",
@@ -46,7 +46,7 @@ const LEVELS = {
       ["6 hours", "of reporting saved each week"],
       ["10%", "cut in revenue leaks"],
     ],
-    alt: "Midday at a forge. He hammers a glowing bar on an anvil, steel gauntlets on his hands.",
+    alt: "A forge on a mountain terrace. In a smith’s apron he hammers a glowing bar on an anvil, steel gauntlets on his hands.",
   },
   janusly: {
     rank: "Level 4",
@@ -61,7 +61,7 @@ const LEVELS = {
       ["75%", "lower model input cost from context caching"],
     ],
     links: [["janusly.com", "https://janusly.com"]],
-    alt: "Golden evening in an enchanter’s workshop. He holds up a sword with a ring of light around its blade, before two tall mirrors under a keystone of two faces.",
+    alt: "Sunset on an enchanter’s terrace. In a long blue coat he holds up a sword wound in rings of glowing runes, beside two tall mirrors under a carved keystone.",
   },
   hackathons: {
     rank: "Level 5",
@@ -74,7 +74,7 @@ const LEVELS = {
       ["Parallax", "https://parallax-tawny-xi.vercel.app/", "4 hours, team of two. Turns one product photo into an exploded 3D diagram you can question."],
       ["Preflight", "https://preflight.butterbase.dev/", "1 day, solo. Reads a repo as a graph and says whether it will survive the deploy."],
     ],
-    alt: "Night. Benches of glowing cauldrons under a tall hourglass. He stirs one, in armored boots.",
+    alt: "Night. Tables of small glowing cauldrons under a giant hourglass. In a hooded green cloak and armored boots he stirs a cauldron of green brew.",
   },
   fm: {
     rank: "Level 6",
@@ -89,14 +89,14 @@ const LEVELS = {
       ["1.84×", "faster responses with speculative decoding"],
       ["2,500", "automated tests on every dashboard change"],
     ],
-    alt: "Before dawn at a stone keep. He stands guard in a chest plate and pauldrons, one great crystal glowing behind an iron lattice.",
+    alt: "Before dawn at a stone keep. He stands guard in plate armor, both hands on his sword, a barred window glowing blue behind him.",
   },
   now: {
     rank: "Max level",
     gear: "Cloak",
     name: "Now",
     text: ["I’m building Janusly, and I’m open to the right opportunity."],
-    alt: "Sunrise on the summit. He stands in full gear, a dark cloak moving in the wind.",
+    alt: "Sunrise on the summit. He stands in white and gold armor and a starry cloak, a ring of golden light behind his head and ribbons of light rising around him.",
   },
   next: {
     rank: "Boss",
@@ -107,7 +107,7 @@ const LEVELS = {
       ["LinkedIn", "https://www.linkedin.com/in/kevincui-datascientist/"],
       ["Résumé", RESUME],
     ],
-    alt: "Seen from behind, he stands small at the cliff edge, sword in hand. Across the chasm a dragon spreads its wings over him.",
+    alt: "Seen from behind, he stands small at the cliff’s edge, sword in hand. A dragon towers over him, its wings spread across the sunrise.",
   },
 };
 

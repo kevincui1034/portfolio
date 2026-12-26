@@ -59,7 +59,7 @@ export const metadata = {
         url: "/og.jpg",
         width: 1200,
         height: 630,
-        alt: "Kevin Cui, written large over the dawn sky of a pixel-art mountain road",
+        alt: "Kevin Cui, written large over a pixel-art valley under a blue sky. A man in a linen tunic stands on a grassy hilltop and looks toward an academy below. Full-stack AI engineer in San Jose, California.",
       },
     ],
   },
