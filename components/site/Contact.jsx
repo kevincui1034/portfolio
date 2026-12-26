@@ -36,7 +36,7 @@ const Contact = () => (
         </ul>
         <p className="exit-again">
           <a className="link" href="#top">
-            Walk it again
+            Climb it again
             <span className="arrow" aria-hidden="true">
               ↑
             </span>
@@ -45,12 +45,8 @@ const Contact = () => (
       </div>
       <footer className="credit">
         <p>
-          I built the rooms in Blender and generated the film from them with AI image and video models. The poses it
-          started from come from the CMU Graphics Lab Motion Capture Database at{" "}
-          <a className="link" href="https://mocap.cs.cmu.edu/" target="_blank" rel="noopener">
-            mocap.cs.cmu.edu
-          </a>
-          , which was created with funding from NSF EIA-0196217.
+          I blocked the film out in Blender and generated its pixel art from those frames with AI image and video
+          models.
         </p>
       </footer>
     </div>

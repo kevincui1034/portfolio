@@ -20,7 +20,7 @@ export const Arrow = () => (
   </span>
 );
 
-/* A small glass capsule at the top, the same over every room and below the film. */
+/* A small glass capsule at the top, the same over every level and below the film. */
 const Header = () => (
   <header className="head" data-head>
     <a className="head-name" href="#top">

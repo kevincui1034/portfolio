@@ -20,7 +20,7 @@ const wake = `(function(d){var c=navigator.connection;if(!matchMedia("(prefers-r
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://kevincui.me";
 
 const description =
-  "Full-stack AI engineer in San Jose, California. A short film you play by scrolling, from my first steps to the AI products I build now, then the work itself.";
+  "Full-stack AI engineer in San Jose, California. A pixel-art film you play by scrolling, one level for each chapter of my work, then the work itself.";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -59,7 +59,7 @@ export const metadata = {
         url: "/og.jpg",
         width: 1200,
         height: 630,
-        alt: "Kevin Cui, written large on the sunlit wall of a living room",
+        alt: "Kevin Cui, written large over a pixel-art valley under a blue sky. A man in a linen tunic stands on a grassy hilltop and looks toward an academy below. Full-stack AI engineer in San Jose, California.",
       },
     ],
   },
